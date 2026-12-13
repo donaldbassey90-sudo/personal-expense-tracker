@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="A simple personal expense tracker for managing income and expenses.">
+  <meta name="description" content="A personal finance dashboard for tracking income and expenses.">
   <title>Personal Expense Tracker</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
@@ -34,24 +34,35 @@
     </section>
 
     <section class="card">
+      <h2>Monthly Summary</h2>
+
+      <div class="summary">
+        <div>
+          <h3>Monthly Income</h3>
+          <h2 class="income" id="monthly-income">₦0.00</h2>
+        </div>
+
+        <div>
+          <h3>Monthly Expenses</h3>
+          <h2 class="expense" id="monthly-expenses">₦0.00</h2>
+        </div>
+
+        <div>
+          <h3>Monthly Savings</h3>
+          <h2 id="monthly-balance">₦0.00</h2>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
       <h2>Add Transaction</h2>
 
       <form id="transaction-form">
-        <input
-          type="text"
-          id="description"
-          placeholder="Transaction description"
-          required
-        >
+        <input type="text" id="description"
+          placeholder="Transaction description" required>
 
-        <input
-          type="number"
-          id="amount"
-          placeholder="Amount (₦)"
-          min="0.01"
-          step="0.01"
-          required
-        >
+        <input type="number" id="amount"
+          placeholder="Amount (₦)" min="0.01" step="0.01" required>
 
         <select id="type">
           <option value="income">Income</option>
@@ -75,6 +86,13 @@
 
     <section class="card">
       <h2>Transaction History</h2>
+
+      <select id="transaction-filter">
+        <option value="all">All Transactions</option>
+        <option value="income">Income Only</option>
+        <option value="expense">Expenses Only</option>
+      </select>
+
       <div id="transaction-list">
         <p>No transactions yet.</p>
       </div>
@@ -84,4 +102,3 @@
 
 </body>
 </html>
-
