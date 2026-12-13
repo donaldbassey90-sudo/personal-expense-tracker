@@ -4,12 +4,84 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple personal expense tracker for managing income and expenses.">
   <title>Personal Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
 
   <h1>Personal Expense Tracker</h1>
-  <p>Manage your income and expenses in one place.</p>
+  <p>Take control of your money, one transaction at a time.</p>
+
+  <main class="container">
+
+    <section class="summary">
+      <div class="card">
+        <h3>Total Income</h3>
+        <h2 class="income" id="total-income">₦0.00</h2>
+      </div>
+
+      <div class="card">
+        <h3>Total Expenses</h3>
+        <h2 class="expense" id="total-expenses">₦0.00</h2>
+      </div>
+
+      <div class="card">
+        <h3>Available Balance</h3>
+        <h2 id="balance">₦0.00</h2>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Add Transaction</h2>
+
+      <form id="transaction-form">
+        <input
+          type="text"
+          id="description"
+          placeholder="Transaction description"
+          required
+        >
+
+        <input
+          type="number"
+          id="amount"
+          placeholder="Amount (₦)"
+          min="0.01"
+          step="0.01"
+          required
+        >
+
+        <select id="type">
+          <option value="income">Income</option>
+          <option value="expense">Expense</option>
+        </select>
+
+        <select id="category">
+          <option value="Salary">Salary</option>
+          <option value="Business">Business</option>
+          <option value="Food">Food</option>
+          <option value="Transport">Transport</option>
+          <option value="Bills">Bills</option>
+          <option value="Shopping">Shopping</option>
+          <option value="Education">Education</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <button type="submit">Add Transaction</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Transaction History</h2>
+      <div id="transaction-list">
+        <p>No transactions yet.</p>
+      </div>
+    </section>
+
+  </main>
 
 </body>
 </html>
+
