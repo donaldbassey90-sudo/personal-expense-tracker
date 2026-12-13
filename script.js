@@ -244,6 +244,60 @@ function renderExpenseChart() {
     `conic-gradient(${gradients.join(", ")})`;
 }
 
+function exportTransactionsToCSV() {
+  if (transactions.length === 0) {
+    alert("There are no transactions to export.");
+    return;
+  }
+
+  const headers = [
+    "Description",
+    "Amount",
+    "Type",
+    "Category",
+    "Date"
+  ];
+
+  const rows = transactions.map(item => [
+    item.description,
+    item.amount,
+    item.type,
+    item.category,
+    item.date
+  ]);
+
+  function escapeCSV(value) {
+    return '"' + String(value ?? "").replace(/"/g, '""') + '"';
+  }
+
+  const csvContent = [
+    headers.map(escapeCSV).join(","),
+    ...rows.map(row => row.map(escapeCSV).join(","))
+  ].join("\r\n");
+
+  const blob = new Blob(
+    ["\uFEFF" + csvContent],
+    { type: "text/csv;charset=utf-8;" }
+  );
+
+  const url = URL.createObjectURL(blob);
+  const downloadLink = document.createElement("a");
+
+  downloadLink.href = url;
+  downloadLink.download = "my-expense-transactions.csv";
+
+  document.body.appendChild(downloadLink);
+  downloadLink.click();
+  document.body.removeChild(downloadLink);
+
+  URL.revokeObjectURL(url);
+}
+
+document.getElementById("export-csv").addEventListener(
+  "click",
+  exportTransactionsToCSV
+);
+
 form.addEventListener("submit", function(event) {
   event.preventDefault();
 
