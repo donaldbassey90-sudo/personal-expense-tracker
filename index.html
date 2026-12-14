@@ -36,17 +36,6 @@
     <section class="card">
       <h2>Monthly Summary</h2>
 
-<section class="card">
-  <h2>Spending Breakdown</h2>
-  <p>See how your expenses are distributed by category.</p>
-
-  <div id="expense-chart"
-       style="width:220px;height:220px;border-radius:50%;margin:25px auto;background:#e5e7eb;">
-  </div>
-
-  <div id="expense-legend"></div>
-</section>
-
       <div class="summary">
         <div>
           <h3>Monthly Income</h3>
@@ -63,6 +52,17 @@
           <h2 id="monthly-balance">₦0.00</h2>
         </div>
       </div>
+    </section>
+
+    <section class="card">
+      <h2>Spending Breakdown</h2>
+      <p>See how your expenses are distributed by category.</p>
+
+      <div id="expense-chart"
+        style="width:220px;height:220px;border-radius:50%;margin:25px auto;background:#e5e7eb;">
+      </div>
+
+      <div id="expense-legend"></div>
     </section>
 
     <section class="card">
@@ -97,9 +97,11 @@
 
     <section class="card">
       <h2>Transaction History</h2>
-<button id="export-csv" type="button">
-  Export Transactions (CSV)
-</button>
+
+      <button id="export-csv" type="button">
+        Export Transactions (CSV)
+      </button>
+
       <select id="transaction-filter">
         <option value="all">All Transactions</option>
         <option value="income">Income Only</option>
